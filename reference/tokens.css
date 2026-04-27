@@ -1,0 +1,97 @@
+/**
+ * Mend Platform design tokens
+ * Drop into the :root of any stylesheet and reference via var(--token-name).
+ * Extracted from three reference frames: Findings page, PDF report, Remediation Overview dashboard.
+ */
+
+:root {
+  /* ===== Chrome — navy app bar + teal accent ===== */
+  --mend-navy: #1B2942;          /* app bar bg */
+  --mend-navy-2: #243352;        /* tenant pill bg, slightly lighter than appbar */
+  --mend-navy-hover: #2C3D5C;    /* nav item hover, JL avatar bg */
+  --mend-teal: #2DD4BF;          /* logo */
+  --mend-teal-soft: #5EEAD4;     /* logo highlight gradient stop */
+
+  /* ===== Text + surfaces ===== */
+  --mend-text: #1A2942;          /* primary headings, body */
+  --mend-text-muted: #6B7280;    /* secondary labels, table headers */
+  --mend-border: #E5E7EB;
+  --mend-border-soft: #EEF0F3;
+  --mend-bg: #FFFFFF;            /* card bg */
+  --mend-bg-alt: #F9FAFB;        /* main content area, section title bars */
+
+  /* ===== Action color ===== */
+  --mend-blue: #2563EB;          /* primary buttons, links, focus rings */
+  --mend-blue-dark: #1D4ED8;     /* primary button hover */
+  --mend-blue-soft: #DBEAFE;     /* active filter chip bg */
+  --mend-blue-soft-bd: #BFDBFE;  /* active filter chip border */
+  --mend-blue-text: #1E3A8A;     /* text on blue-soft */
+
+  /* ===== Semantic accents ===== */
+  --mend-amber-soft: #FEF3C7;    /* BETA, AI-GENERATED tag bg */
+  --mend-amber-fg: #92400E;      /* BETA tag text */
+
+  /* ===== Severity palette (paired label + score chip) ===== */
+  --mend-crit-bg: #9B1F4D;       /* dark maroon */
+  --mend-crit-fg: #FFFFFF;
+  --mend-crit-score-bg: #FCE7F0; /* cream/pink score chip */
+  --mend-crit-score-fg: #7A1738;
+
+  --mend-high-bg: #C2410C;
+  --mend-high-fg: #FFFFFF;
+  --mend-high-score-bg: #FFEDD5;
+  --mend-high-score-fg: #7C2D12;
+
+  --mend-med-bg: #B45309;
+  --mend-med-fg: #FFFFFF;
+  --mend-med-score-bg: #FEF3C7;
+  --mend-med-score-fg: #78350F;
+
+  --mend-low-bg: #1D4ED8;
+  --mend-low-fg: #FFFFFF;
+  --mend-low-score-bg: #DBEAFE;
+  --mend-low-score-fg: #1E3A8A;
+
+  --mend-ok-bg: #15803D;
+  --mend-ok-fg: #FFFFFF;
+  --mend-ok-score-bg: #DCFCE7;
+  --mend-ok-score-fg: #14532D;
+
+  /* ===== Severity ladder (charts) — when answering "how bad is it?" ===== */
+  --mend-sev-crit:   #EF4444;
+  --mend-sev-high:   #F97316;
+  --mend-sev-med:    #F59E0B;
+  --mend-sev-low:    #3B82F6;
+
+  /* ===== Green ladder — "remediation perspective" ===== */
+  --mend-green-rem: #047857;     /* Remediations (closed) */
+  --mend-green-sup: #34D399;     /* Suppressions */
+  --mend-green-opn: #D1D5DB;     /* Open Findings */
+
+  /* ===== Blue ladder — time to remediate (15 / 30 / 60 / 90 / 90+ days) ===== */
+  --mend-blue-15:  #1E3A8A;      /* fastest */
+  --mend-blue-30:  #2563EB;
+  --mend-blue-60:  #3B82F6;
+  --mend-blue-90:  #60A5FA;
+  --mend-blue-90p: #BFDBFE;      /* slowest / overdue */
+
+  /* ===== Spacing + radii ===== */
+  --mend-radius-sm: 4px;         /* severity pill, BETA tag */
+  --mend-radius: 6px;            /* filter chip */
+  --mend-radius-md: 8px;         /* button, input */
+  --mend-radius-lg: 10px;        /* widget card */
+  --mend-radius-xl: 12px;        /* floating dock */
+
+  /* ===== Type scale ===== */
+  --mend-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --mend-fs-body: 13px;
+  --mend-fs-label: 12px;
+  --mend-fs-h1: 28px;
+  --mend-fs-card-title: 14px;
+  --mend-fs-kpi: 30px;
+
+  /* ===== Shadows ===== */
+  --mend-shadow-card: 0 1px 2px rgba(27, 41, 66, 0.04);
+  --mend-shadow-hover: 0 4px 14px rgba(37, 99, 235, 0.08);
+  --mend-shadow-dock: 0 10px 40px rgba(27, 41, 66, 0.16);
+}
