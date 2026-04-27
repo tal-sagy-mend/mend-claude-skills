@@ -1,97 +1,170 @@
 /**
- * Mend Platform design tokens
- * Drop into the :root of any stylesheet and reference via var(--token-name).
- * Extracted from three reference frames: Findings page, PDF report, Remediation Overview dashboard.
+ * Mend Platform design tokens — wss-app-fe
+ *
+ * Translated from the MUI theme in /src/theme/palette.ts, typography.ts,
+ * shadows.ts, and boarder.ts. Use in HTML mocks or non-MUI contexts.
+ * In the actual React app, access these via theme.palette.*, theme.spacing(),
+ * theme.typography.*, and theme.shadows[].
  */
 
 :root {
-  /* ===== Chrome — navy app bar + teal accent ===== */
-  --mend-navy: #1B2942;          /* app bar bg */
-  --mend-navy-2: #243352;        /* tenant pill bg, slightly lighter than appbar */
-  --mend-navy-hover: #2C3D5C;    /* nav item hover, JL avatar bg */
-  --mend-teal: #2DD4BF;          /* logo */
-  --mend-teal-soft: #5EEAD4;     /* logo highlight gradient stop */
+  /* ===== Brand / Primary ===== */
+  --mend-primary:          #073C8C;   /* primary.main — buttons, links, active states */
+  --mend-primary-light:    #0B7E9E;   /* primary.light */
+  --mend-primary-dark:     #022170;   /* primary.dark — button hover, selected chip */
+  --mend-primary-contrast: #FFFFFF;
 
-  /* ===== Text + surfaces ===== */
-  --mend-text: #1A2942;          /* primary headings, body */
-  --mend-text-muted: #6B7280;    /* secondary labels, table headers */
-  --mend-border: #E5E7EB;
-  --mend-border-soft: #EEF0F3;
-  --mend-bg: #FFFFFF;            /* card bg */
-  --mend-bg-alt: #F9FAFB;        /* main content area, section title bars */
+  /* ===== Secondary ===== */
+  --mend-secondary:        #CDD8E8;
+  --mend-secondary-light:  #E6EBF3;
+  --mend-secondary-dark:   #BAC1DA;
 
-  /* ===== Action color ===== */
-  --mend-blue: #2563EB;          /* primary buttons, links, focus rings */
-  --mend-blue-dark: #1D4ED8;     /* primary button hover */
-  --mend-blue-soft: #DBEAFE;     /* active filter chip bg */
-  --mend-blue-soft-bd: #BFDBFE;  /* active filter chip border */
-  --mend-blue-text: #1E3A8A;     /* text on blue-soft */
+  /* ===== Text ===== */
+  --mend-text:             #232F3E;   /* text.primary */
+  --mend-text-secondary:   #71767C;   /* text.secondary */
+  --mend-text-disabled:    #C4C6CB;
 
-  /* ===== Semantic accents ===== */
-  --mend-amber-soft: #FEF3C7;    /* BETA, AI-GENERATED tag bg */
-  --mend-amber-fg: #92400E;      /* BETA tag text */
+  /* ===== Surfaces & backgrounds ===== */
+  --mend-bg:               #FFFFFF;   /* background.paper / background.default */
+  --mend-bg-surface:       #F3F3F3;   /* surface.default — read-only inputs */
+  --mend-divider:          #DFDFDF;
 
-  /* ===== Severity palette (paired label + score chip) ===== */
-  --mend-crit-bg: #9B1F4D;       /* dark maroon */
-  --mend-crit-fg: #FFFFFF;
-  --mend-crit-score-bg: #FCE7F0; /* cream/pink score chip */
-  --mend-crit-score-fg: #7A1738;
+  /* ===== Semantic status ===== */
+  --mend-success:          #28B694;
+  --mend-success-light:    #e9f8f4;
+  --mend-success-dark:     #007C5D;
 
-  --mend-high-bg: #C2410C;
-  --mend-high-fg: #FFFFFF;
-  --mend-high-score-bg: #FFEDD5;
-  --mend-high-score-fg: #7C2D12;
+  --mend-error:            #F73C57;
+  --mend-error-light:      #FEEBEE;
+  --mend-error-dark:       #CF273F;
 
-  --mend-med-bg: #B45309;
-  --mend-med-fg: #FFFFFF;
-  --mend-med-score-bg: #FEF3C7;
-  --mend-med-score-fg: #78350F;
+  --mend-warning:          #F9823F;
+  --mend-warning-light:    #FEF2EB;
+  --mend-warning-dark:     #CE4A00;
 
-  --mend-low-bg: #1D4ED8;
-  --mend-low-fg: #FFFFFF;
-  --mend-low-score-bg: #DBEAFE;
-  --mend-low-score-fg: #1E3A8A;
+  --mend-info:             #109BE9;
+  --mend-info-light:       #E7F5FD;
+  --mend-info-dark:        #0E8CD2;
 
-  --mend-ok-bg: #15803D;
-  --mend-ok-fg: #FFFFFF;
-  --mend-ok-score-bg: #DCFCE7;
-  --mend-ok-score-fg: #14532D;
+  --mend-notice:           #F9CE3F;
+  --mend-notice-light:     #FFF5D1;
+  --mend-notice-dark:      #996B00;
 
-  /* ===== Severity ladder (charts) — when answering "how bad is it?" ===== */
-  --mend-sev-crit:   #EF4444;
-  --mend-sev-high:   #F97316;
-  --mend-sev-med:    #F59E0B;
-  --mend-sev-low:    #3B82F6;
+  /* ===== Severity (findings / vulnerabilities) ===== */
+  --mend-sev-critical:       #A72461;
+  --mend-sev-critical-light: #F6E9EF;
+  --mend-sev-critical-hover: #B95081;
+  --mend-sev-high:           #F73C57;
+  --mend-sev-medium:         #F09C4F;
+  --mend-sev-low:            #F6BC35;
+  --mend-sev-unknown:        #CBD0D2;
 
-  /* ===== Green ladder — "remediation perspective" ===== */
-  --mend-green-rem: #047857;     /* Remediations (closed) */
-  --mend-green-sup: #34D399;     /* Suppressions */
-  --mend-green-opn: #D1D5DB;     /* Open Findings */
+  /* ===== Action states ===== */
+  --mend-action-hover:       #DBE8F8;
+  --mend-action-dark-hover:  #042E7E;
+  --mend-action-disabled:    #C4C6CB;
+  --mend-action-disabled-bg: #EDEEEF;
+  --mend-action-active:      #073C8C;
+  --mend-action-selected:    #022170;
 
-  /* ===== Blue ladder — time to remediate (15 / 30 / 60 / 90 / 90+ days) ===== */
-  --mend-blue-15:  #1E3A8A;      /* fastest */
-  --mend-blue-30:  #2563EB;
-  --mend-blue-60:  #3B82F6;
-  --mend-blue-90:  #60A5FA;
-  --mend-blue-90p: #BFDBFE;      /* slowest / overdue */
+  /* ===== Updated grey scale (use this for new work) ===== */
+  --mend-grey-0:   #FFFFFF;
+  --mend-grey-50:  #F5F6F8;
+  --mend-grey-100: #F3F4F8;
+  --mend-grey-200: #E7E8EB;
+  --mend-grey-300: #D7D8DA;
+  --mend-grey-400: #BCBFC3;
+  --mend-grey-500: #9FA2A6;
+  --mend-grey-600: #82868C;
+  --mend-grey-700: #61676F;
+  --mend-grey-800: #484F59;
+  --mend-grey-900: #2C3643;
 
-  /* ===== Spacing + radii ===== */
-  --mend-radius-sm: 4px;         /* severity pill, BETA tag */
-  --mend-radius: 6px;            /* filter chip */
-  --mend-radius-md: 8px;         /* button, input */
-  --mend-radius-lg: 10px;        /* widget card */
-  --mend-radius-xl: 12px;        /* floating dock */
+  /* ===== Solution / scan engine accents ===== */
+  --mend-sast:  #4D94FF;   /* Code */
+  --mend-sca:   #3453C1;   /* Dependencies */
+  --mend-img:   #4BC4D4;   /* Images */
+  --mend-iac:   #76E0C7;   /* IaC / DAST */
 
-  /* ===== Type scale ===== */
-  --mend-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --mend-fs-body: 13px;
-  --mend-fs-label: 12px;
-  --mend-fs-h1: 28px;
-  --mend-fs-card-title: 14px;
-  --mend-fs-kpi: 30px;
+  /* ===== Data visualization (blue family, 12 steps) ===== */
+  --mend-dv1:  #0E368C;
+  --mend-dv2:  #1A4BA9;
+  --mend-dv3:  #2661C6;
+  --mend-dv4:  #326FCC;
+  --mend-dv5:  #3276E2;
+  --mend-dv6:  #3B86F8;
+  --mend-dv7:  #5197FF;
+  --mend-dv8:  #78AEFF;
+  --mend-dv9:  #B2D1FF;
+  --mend-dv10: #D8E8FF;
+  --mend-dv11: #0C62E4;
+  --mend-dv12: #E1EDFF;
+
+  /* ===== Value dashboard ===== */
+  --mend-vd-open:         #C7E2E4;
+  --mend-vd-remediations: #007C5D;
+  --mend-vd-suppressions: #28B694;
+  --mend-vd-projects:     #073C8C;
+
+  /* ===== ag-Grid row states ===== */
+  --mend-ag-hover:          #F3F4F8;
+  --mend-ag-selected:       #DBE8F8;
+  --mend-ag-selected-hover: #D0E1F6;
+  --mend-ag-grey-row:       #F5F6F8;
+  --mend-ag-grey-row-hover: #EEEFF2;
+
+  /* ===== Borders ===== */
+  --mend-border-primary: 1px solid #CBD0D2;  /* borders.primary */
+  --mend-border-brand:   1px solid #1A1F6C;  /* borders.brand */
+  --mend-border-main:    1px solid #EFF1F2;  /* borders.main */
+
+  /* ===== Spacing (MUI base = 8px) ===== */
+  --mend-sp-1:  8px;
+  --mend-sp-2:  16px;
+  --mend-sp-3:  24px;
+  --mend-sp-4:  32px;
+  --mend-sp-h:  34px;   /* standard button/input height (spacing(4.25)) */
+
+  /* ===== Shape ===== */
+  --mend-radius:    4px;   /* shape.borderRadius — cards, buttons, inputs */
+  --mend-radius-pill: 80px; /* fully-rounded chips (spacing(10)) */
 
   /* ===== Shadows ===== */
-  --mend-shadow-card: 0 1px 2px rgba(27, 41, 66, 0.04);
-  --mend-shadow-hover: 0 4px 14px rgba(37, 99, 235, 0.08);
-  --mend-shadow-dock: 0 10px 40px rgba(27, 41, 66, 0.16);
+  --mend-shadow-card:  0px 0px 20px rgba(0,0,0,0.1);  /* shadows[2] — cards */
+  --mend-shadow-modal: 0px 4px 20px rgba(0,0,0,0.2);  /* shadows[1] */
+  --mend-shadow-panel: -4px 0px 20px rgba(0,0,0,0.2); /* shadows[7] — left panel */
+
+  /* ===== Typography ===== */
+  --mend-font: "Noto Sans", sans-serif;
+  --mend-fs-base:     14px;
+  --mend-fs-small:    12px;    /* caption / overline */
+  --mend-fs-body:     14px;    /* body2 */
+  --mend-fs-body-lg:  16px;    /* body1 / subtitle1 */
+  --mend-fs-h4:       32px;
+  --mend-fs-h5:       24px;
+  --mend-fs-h6:       20px;
+  --mend-fw-regular:  400;
+  --mend-fw-medium:   600;
+  --mend-fw-bold:     700;
+  --mend-lh:          1.3625;
 }
+
+/* ===== Base reset for HTML mocks ===== */
+body {
+  font-family: var(--mend-font);
+  font-size: var(--mend-fs-base);
+  font-weight: var(--mend-fw-regular);
+  line-height: var(--mend-lh);
+  color: var(--mend-text);
+  background: var(--mend-bg);
+  margin: 0;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar       { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { margin: 12px; background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--mend-grey-200);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--mend-grey-300); }
